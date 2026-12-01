@@ -361,5 +361,45 @@ class TesteIntegracaoCLI(unittest.TestCase):
             )
 
 
+
+class TestesFronteira(unittest.TestCase):
+    def setUp(self):
+        self.lexer = AnalisadorLexico()
+        self.parser = AnalisadorSintatico()
+
+    def analisar(self, codigo):
+        tokens = self.lexer.analisar(codigo)
+        return self.parser.analisar(gerar_codigo_normalizado(codigo, tokens))
+
+    def test_codigo_apenas_espacos_e_linhas_vazias(self):
+        self.assertTrue(self.analisar("  \n\n  \t").valido)
+
+    def test_quebra_de_linha_windows_crlf(self):
+        codigo = "pixel x = 1;\r\npixel y = 2;\r\n"
+        self.assertTrue(self.analisar(codigo).valido)
+        tokens = self.lexer.analisar(codigo)
+        self.assertEqual(next(t.linha for t in tokens if t.lexema == "y"), 2)
+
+    def test_aninhamento_de_blocos(self):
+        codigo = "mover(0,0);"
+        for _ in range(20):
+            codigo = f"enquanto (1 < 2) {{ {codigo} }}"
+        self.assertTrue(self.analisar(codigo).valido)
+
+    def test_primeiro_erro_em_programa_com_multiplas_falhas(self):
+        resultado = self.analisar("pixel x = 1;\npixel y = ;\npixel z = ;")
+        self.assertFalse(resultado.valido)
+        self.assertIn("linha 2", resultado.mensagem)
+        self.assertNotIn("linha 3", resultado.mensagem)
+
+    def test_arquivo_normalizado_adulterado_e_rejeitado(self):
+        resultado = self.parser.analisar("pixel id = palavraDesconhecida ;")
+        self.assertFalse(resultado.valido)
+        self.assertIn("Erro sintático", resultado.mensagem)
+
+    def test_identificador_muito_longo(self):
+        identificador = "variavel" + "a" * 2000
+        self.assertTrue(self.analisar(f"pixel {identificador} = 1;").valido)
+
 if __name__ == "__main__":
     unittest.main()
