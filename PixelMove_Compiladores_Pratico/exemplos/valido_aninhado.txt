@@ -1,0 +1,9 @@
+pixel x = 1;
+enquanto (x > 0) {
+    se (x == 1) {
+        mover(x, 0);
+    } senao {
+        mover(0, x);
+    }
+    x = x - 1;
+}

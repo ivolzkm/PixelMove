@@ -1,0 +1,120 @@
+PIXEL MOVE - RELATÓRIO DO ANALISADOR LÉXICO
+===============================================
+A análise léxica reconhece tokens individualmente; NÃO valida a gramática.
+
+TABELA 1 - TOKENS, LEXEMAS, PADRÕES E POSIÇÕES
+(uma linha por ocorrência; a coluna é uma informação adicional)
+Token    | Lexema   | Padrão (regex)       | Linha | Coluna | Estado AFD
+---------+----------+----------------------+-------+--------+-----------
+pixel    | pixel    | pixel                | 1     | 1      | qID       
+id       | x        | [A-Za-z][A-Za-z0-9]* | 1     | 7      | qID       
+=        | =        | =                    | 1     | 9      | q=        
+num      | 0        | [0-9]+               | 1     | 11     | qNUM      
+;        | ;        | ;                    | 1     | 12     | qESP      
+pixel    | pixel    | pixel                | 2     | 1      | qID       
+id       | y        | [A-Za-z][A-Za-z0-9]* | 2     | 7      | qID       
+=        | =        | =                    | 2     | 9      | q=        
+num      | 0        | [0-9]+               | 2     | 11     | qNUM      
+;        | ;        | ;                    | 2     | 12     | qESP      
+pixel    | pixel    | pixel                | 3     | 1      | qID       
+id       | limite   | [A-Za-z][A-Za-z0-9]* | 3     | 7      | qID       
+=        | =        | =                    | 3     | 14     | q=        
+num      | 3        | [0-9]+               | 3     | 16     | qNUM      
+;        | ;        | ;                    | 3     | 17     | qESP      
+enquanto | enquanto | enquanto             | 4     | 1      | qID       
+(        | (        | \(                   | 4     | 10     | qESP      
+id       | x        | [A-Za-z][A-Za-z0-9]* | 4     | 11     | qID       
+<        | <        | <                    | 4     | 13     | qREL      
+id       | limite   | [A-Za-z][A-Za-z0-9]* | 4     | 15     | qID       
+)        | )        | \)                   | 4     | 21     | qESP      
+{        | {        | \{                   | 4     | 23     | qESP      
+mover    | mover    | mover                | 5     | 5      | qID       
+(        | (        | \(                   | 5     | 10     | qESP      
+id       | x        | [A-Za-z][A-Za-z0-9]* | 5     | 11     | qID       
+,        | ,        | ,                    | 5     | 12     | qESP      
+id       | y        | [A-Za-z][A-Za-z0-9]* | 5     | 14     | qID       
+)        | )        | \)                   | 5     | 15     | qESP      
+;        | ;        | ;                    | 5     | 16     | qESP      
+id       | x        | [A-Za-z][A-Za-z0-9]* | 6     | 5      | qID       
+=        | =        | =                    | 6     | 7      | q=        
+id       | x        | [A-Za-z][A-Za-z0-9]* | 6     | 9      | qID       
++        | +        | \+                   | 6     | 11     | qAR       
+num      | 1        | [0-9]+               | 6     | 13     | qNUM      
+;        | ;        | ;                    | 6     | 14     | qESP      
+}        | }        | \}                   | 7     | 1      | qESP      
+se       | se       | se                   | 8     | 1      | qID       
+(        | (        | \(                   | 8     | 4      | qESP      
+id       | x        | [A-Za-z][A-Za-z0-9]* | 8     | 5      | qID       
+==       | ==       | ==                   | 8     | 7      | q==       
+id       | limite   | [A-Za-z][A-Za-z0-9]* | 8     | 10     | qID       
+)        | )        | \)                   | 8     | 16     | qESP      
+{        | {        | \{                   | 8     | 18     | qESP      
+id       | y        | [A-Za-z][A-Za-z0-9]* | 9     | 5      | qID       
+=        | =        | =                    | 9     | 7      | q=        
+id       | y        | [A-Za-z][A-Za-z0-9]* | 9     | 9      | qID       
++        | +        | \+                   | 9     | 11     | qAR       
+num      | 1        | [0-9]+               | 9     | 13     | qNUM      
+;        | ;        | ;                    | 9     | 14     | qESP      
+mover    | mover    | mover                | 10    | 5      | qID       
+(        | (        | \(                   | 10    | 10     | qESP      
+id       | x        | [A-Za-z][A-Za-z0-9]* | 10    | 11     | qID       
+,        | ,        | ,                    | 10    | 12     | qESP      
+id       | y        | [A-Za-z][A-Za-z0-9]* | 10    | 14     | qID       
+)        | )        | \)                   | 10    | 15     | qESP      
+;        | ;        | ;                    | 10    | 16     | qESP      
+}        | }        | \}                   | 11    | 1      | qESP      
+senao    | senao    | senao                | 11    | 3      | qID       
+{        | {        | \{                   | 11    | 9      | qESP      
+id       | y        | [A-Za-z][A-Za-z0-9]* | 12    | 5      | qID       
+=        | =        | =                    | 12    | 7      | q=        
+id       | y        | [A-Za-z][A-Za-z0-9]* | 12    | 9      | qID       
+-        | -        | \-                   | 12    | 11     | qAR       
+num      | 1        | [0-9]+               | 12    | 13     | qNUM      
+;        | ;        | ;                    | 12    | 14     | qESP      
+mover    | mover    | mover                | 13    | 5      | qID       
+(        | (        | \(                   | 13    | 10     | qESP      
+id       | x        | [A-Za-z][A-Za-z0-9]* | 13    | 11     | qID       
+,        | ,        | ,                    | 13    | 12     | qESP      
+id       | y        | [A-Za-z][A-Za-z0-9]* | 13    | 14     | qID       
+)        | )        | \)                   | 13    | 15     | qESP      
+;        | ;        | ;                    | 13    | 16     | qESP      
+}        | }        | \}                   | 14    | 1      | qESP      
+se       | se       | se                   | 15    | 1      | qID       
+(        | (        | \(                   | 15    | 4      | qESP      
+id       | y        | [A-Za-z][A-Za-z0-9]* | 15    | 5      | qID       
+>        | >        | >                    | 15    | 7      | qREL      
+num      | 0        | [0-9]+               | 15    | 9      | qNUM      
+)        | )        | \)                   | 15    | 10     | qESP      
+{        | {        | \{                   | 15    | 12     | qESP      
+mover    | mover    | mover                | 16    | 5      | qID       
+(        | (        | \(                   | 16    | 10     | qESP      
+id       | x        | [A-Za-z][A-Za-z0-9]* | 16    | 11     | qID       
+,        | ,        | ,                    | 16    | 12     | qESP      
+id       | y        | [A-Za-z][A-Za-z0-9]* | 16    | 14     | qID       
+)        | )        | \)                   | 16    | 15     | qESP      
+;        | ;        | ;                    | 16    | 16     | qESP      
+}        | }        | \}                   | 17    | 1      | qESP      
+senao    | senao    | senao                | 17    | 3      | qID       
+{        | {        | \{                   | 17    | 9      | qESP      
+mover    | mover    | mover                | 18    | 5      | qID       
+(        | (        | \(                   | 18    | 10     | qESP      
+num      | 0        | [0-9]+               | 18    | 11     | qNUM      
+,        | ,        | ,                    | 18    | 12     | qESP      
+num      | 0        | [0-9]+               | 18    | 14     | qNUM      
+)        | )        | \)                   | 18    | 15     | qESP      
+;        | ;        | ;                    | 18    | 16     | qESP      
+}        | }        | \}                   | 19    | 1      | qESP      
+
+TABELA 2 - SÍMBOLOS DEFINIDOS PELO USUÁRIO E NÚMEROS
+(sem inferência de escopo, declaração ou valor atual da variável)
+Símbolo | Categoria          | Tipo    | Ocorrências (linha:coluna)                                
+--------+--------------------+---------+-----------------------------------------------------------
+x       | identificador      | inteiro | 1:7, 4:11, 5:11, 6:5, 6:9, 8:5, 10:11, 13:11, 16:11       
+0       | constante numérica | inteiro | 1:11, 2:11, 15:9, 18:11, 18:14                            
+y       | identificador      | inteiro | 2:7, 5:14, 9:5, 9:9, 10:14, 12:5, 12:9, 13:14, 15:5, 16:14
+limite  | identificador      | inteiro | 3:7, 4:15, 8:10                                           
+3       | constante numérica | inteiro | 3:16                                                      
+1       | constante numérica | inteiro | 6:13, 9:13, 12:13                                         
+
+Total de tokens: 98
+Símbolos distintos: 6

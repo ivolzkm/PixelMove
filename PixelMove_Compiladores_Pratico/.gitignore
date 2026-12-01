@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+saida/
+saida_erro/
+saida_parser/
+minha_saida/

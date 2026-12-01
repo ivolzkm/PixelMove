@@ -1,0 +1,85 @@
+PIXEL MOVE - GRAMÁTICA E TABELA PREDITIVA M
+=================================================
+A tabela abaixo foi construída automaticamente usando FIRST e FOLLOW.
+Nenhum conflito LL(1) foi encontrado.
+
+GRAMÁTICA (idêntica à do artigo)
+  P → L
+  L → C L
+  L → ε
+  C → D
+  C → A
+  C → M
+  C → I
+  C → R
+  D → pixel id = E ;
+  A → id = E ;
+  M → mover ( V , V ) ;
+  I → se ( Q ) { L } senao { L }
+  R → enquanto ( Q ) { L }
+  Q → V O V
+  O → <
+  O → >
+  O → ==
+  E → V T
+  T → + V
+  T → - V
+  T → ε
+  V → id
+  V → num
+
+CONJUNTOS FIRST E FOLLOW
+  P : FIRST = { 'enquanto', 'id', 'mover', 'pixel', 'se', 'ε' } | FOLLOW = { '$' }
+  L : FIRST = { 'enquanto', 'id', 'mover', 'pixel', 'se', 'ε' } | FOLLOW = { '$', '}' }
+  C : FIRST = { 'enquanto', 'id', 'mover', 'pixel', 'se' } | FOLLOW = { '$', 'enquanto', 'id', 'mover', 'pixel', 'se', '}' }
+  D : FIRST = { 'pixel' } | FOLLOW = { '$', 'enquanto', 'id', 'mover', 'pixel', 'se', '}' }
+  A : FIRST = { 'id' } | FOLLOW = { '$', 'enquanto', 'id', 'mover', 'pixel', 'se', '}' }
+  M : FIRST = { 'mover' } | FOLLOW = { '$', 'enquanto', 'id', 'mover', 'pixel', 'se', '}' }
+  I : FIRST = { 'se' } | FOLLOW = { '$', 'enquanto', 'id', 'mover', 'pixel', 'se', '}' }
+  R : FIRST = { 'enquanto' } | FOLLOW = { '$', 'enquanto', 'id', 'mover', 'pixel', 'se', '}' }
+  Q : FIRST = { 'id', 'num' } | FOLLOW = { ')' }
+  O : FIRST = { '<', '==', '>' } | FOLLOW = { 'id', 'num' }
+  E : FIRST = { 'id', 'num' } | FOLLOW = { ';' }
+  T : FIRST = { '+', '-', 'ε' } | FOLLOW = { ';' }
+  V : FIRST = { 'id', 'num' } | FOLLOW = { ')', '+', ',', '-', ';', '<', '==', '>' }
+
+TABELA M (SOMENTE CÉLULAS NÃO VAZIAS)
+  Não terminal | Próximo token | Produção
+  -------------+---------------+----------------------------
+  A            | id            | A → id = E ;
+  C            | enquanto      | C → R
+  C            | id            | C → A
+  C            | mover         | C → M
+  C            | pixel         | C → D
+  C            | se            | C → I
+  D            | pixel         | D → pixel id = E ;
+  E            | id            | E → V T
+  E            | num           | E → V T
+  I            | se            | I → se ( Q ) { L } senao { L }
+  L            | $             | L → ε
+  L            | enquanto      | L → C L
+  L            | id            | L → C L
+  L            | mover         | L → C L
+  L            | pixel         | L → C L
+  L            | se            | L → C L
+  L            | }             | L → ε
+  M            | mover         | M → mover ( V , V ) ;
+  O            | <             | O → <
+  O            | ==            | O → ==
+  O            | >             | O → >
+  P            | $             | P → L
+  P            | enquanto      | P → L
+  P            | id            | P → L
+  P            | mover         | P → L
+  P            | pixel         | P → L
+  P            | se            | P → L
+  Q            | id            | Q → V O V
+  Q            | num           | Q → V O V
+  R            | enquanto      | R → enquanto ( Q ) { L }
+  T            | +             | T → + V
+  T            | -             | T → - V
+  T            | ;             | T → ε
+  V            | id            | V → id
+  V            | num           | V → num
+
+As demais células da tabela M correspondem a erro.

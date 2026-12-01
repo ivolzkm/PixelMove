@@ -1,0 +1,24 @@
+test_arquivos_gerados_e_releitura_independente (test_pixelmove.TesteIntegracaoCLI.test_arquivos_gerados_e_releitura_independente) ... ok
+test_erro_lexico_e_saida_codigo_1 (test_pixelmove.TesteIntegracaoCLI.test_erro_lexico_e_saida_codigo_1) ... ok
+test_erro_sintatico_e_saida_codigo_2 (test_pixelmove.TesteIntegracaoCLI.test_erro_sintatico_e_saida_codigo_2) ... ok
+test_identificador_diferente_de_palavra_reservada (test_pixelmove.TestesLexicos.test_identificador_diferente_de_palavra_reservada) ... ok
+test_igualdade_e_atribuicao (test_pixelmove.TestesLexicos.test_igualdade_e_atribuicao) ... ok
+test_lexer_nao_valida_sintaxe (test_pixelmove.TestesLexicos.test_lexer_nao_valida_sintaxe) ... ok
+test_linha_e_coluna (test_pixelmove.TestesLexicos.test_linha_e_coluna) ... ok
+test_normalizado_preserva_linhas_e_separa_terminais (test_pixelmove.TestesLexicos.test_normalizado_preserva_linhas_e_separa_terminais) ... ok
+test_rejeita_identificadores_fora_do_alfabeto (test_pixelmove.TestesLexicos.test_rejeita_identificadores_fora_do_alfabeto) ... ok
+test_tabela_de_simbolos_nao_inclui_palavras_reservadas (test_pixelmove.TestesLexicos.test_tabela_de_simbolos_nao_inclui_palavras_reservadas) ... ok
+test_arquivo_do_artigo (test_pixelmove.TestesSintaticos.test_arquivo_do_artigo) ... ok
+test_colunas_do_rastro_e_tabela_m (test_pixelmove.TestesSintaticos.test_colunas_do_rastro_e_tabela_m) ... ok
+test_erro_indica_primeira_ocorrencia (test_pixelmove.TestesSintaticos.test_erro_indica_primeira_ocorrencia) ... ok
+test_gramatica_compativel_com_artigo (test_pixelmove.TestesSintaticos.test_gramatica_compativel_com_artigo) ... ok
+test_invalidos (test_pixelmove.TestesSintaticos.test_invalidos) ... ok
+test_sintatico_nao_valida_semantica (test_pixelmove.TestesSintaticos.test_sintatico_nao_valida_semantica) ... ok
+test_tabela_m_sem_conflitos (test_pixelmove.TestesSintaticos.test_tabela_m_sem_conflitos) ... ok
+test_trecho_do_artigo_tem_44_passos (test_pixelmove.TestesSintaticos.test_trecho_do_artigo_tem_44_passos) ... ok
+test_validos (test_pixelmove.TestesSintaticos.test_validos) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.806s
+
+OK

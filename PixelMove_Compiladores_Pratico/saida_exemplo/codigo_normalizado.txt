@@ -1,0 +1,19 @@
+pixel id = num ;
+pixel id = num ;
+pixel id = num ;
+enquanto ( id < id ) {
+    mover ( id , id ) ;
+    id = id + num ;
+}
+se ( id == id ) {
+    id = id + num ;
+    mover ( id , id ) ;
+} senao {
+    id = id - num ;
+    mover ( id , id ) ;
+}
+se ( id > num ) {
+    mover ( id , id ) ;
+} senao {
+    mover ( num , num ) ;
+}

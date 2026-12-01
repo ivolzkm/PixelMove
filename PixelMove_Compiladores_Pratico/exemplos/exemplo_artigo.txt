@@ -1,0 +1,19 @@
+pixel x = 0;
+pixel y = 0;
+pixel limite = 3;
+enquanto (x < limite) {
+    mover(x, y);
+    x = x + 1;
+}
+se (x == limite) {
+    y = y + 1;
+    mover(x, y);
+} senao {
+    y = y - 1;
+    mover(x, y);
+}
+se (y > 0) {
+    mover(x, y);
+} senao {
+    mover(0, 0);
+}
