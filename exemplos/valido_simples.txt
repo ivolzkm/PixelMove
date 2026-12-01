@@ -1,0 +1,4 @@
+pixel x = 10;
+pixel y = 2;
+mover(x, y);
+x = x - 1;
