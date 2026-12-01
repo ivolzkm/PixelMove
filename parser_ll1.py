@@ -276,3 +276,27 @@ def gerar_relatorio_sintatico(resultado: ResultadoSintatico) -> str:
     )
     linhas.extend(["", "RESULTADO", resultado.mensagem, "", f"Total de passos: {len(dados)}", ""])
     return "\n".join(linhas)
+
+
+"""Saida opcional legivel do rastro LL(1), sem alterar a fita integral obrigatoria."""
+
+
+def gerar_relatorio_compacto(resultado: ResultadoSintatico, max_tokens: int = 14) -> str:
+    """Resume visualmente a fita, preservando o registro completo no relatorio principal."""
+    cabecalho = [
+        "PIXEL MOVE - RASTRO SINTATICO COMPACTO",
+        "Esta visualizacao abrevia a fita; consulte analise_sintatica.txt para a fita integral.",
+        "",
+        "Passo | Pilha | Fita de entrada (inicio) | Saida/producao",
+        "------+-------+--------------------------+---------------",
+    ]
+    for passo in resultado.passos:
+        tokens = passo.fita_entrada.split()
+        inicio = " ".join(tokens[:max_tokens])
+        if len(tokens) > max_tokens:
+            inicio += f" ... (+{len(tokens) - max_tokens} tokens)"
+        cabecalho.append(
+            f"{passo.numero:>5} | {passo.pilha} | {inicio} | {passo.saida_producao}"
+        )
+    cabecalho.extend(["", "RESULTADO", resultado.mensagem, ""])
+    return "\n".join(cabecalho)

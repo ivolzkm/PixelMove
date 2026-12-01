@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 
 from lexer import AnalisadorLexico, ErroLexico, gerar_codigo_normalizado, gerar_relatorio_lexico
-from parser_ll1 import AnalisadorSintatico, gerar_relatorio_sintatico
+from parser_ll1 import AnalisadorSintatico, gerar_relatorio_sintatico, gerar_relatorio_compacto
 
 
 def salvar(caminho: Path, texto: str) -> None:
@@ -79,6 +79,7 @@ def executar() -> int:
 
     resultado = analisador_sintatico.analisar(codigo_normalizado)
     salvar(args.saida / "analise_sintatica.txt", gerar_relatorio_sintatico(resultado))
+    salvar(args.saida / "rastro_resumido.txt", gerar_relatorio_compacto(resultado))
     print(f"[OK] Arquivo 3: {args.saida / 'analise_sintatica.txt'}")
     print(f"[OK] Tabela M:  {args.saida / 'tabela_m.txt'}")
     print("\n" + resultado.mensagem)
