@@ -219,6 +219,9 @@ class JanelaPixelMove:
         self.after_id = None
 
         self.root = tk.Tk()
+        # SPRITE_PIXELMOVE_PATO
+        caminho_sprite = Path(__file__).resolve().parent / "assets" / "pato.png"
+        self.sprite = tk.PhotoImage(file=str(caminho_sprite))
         self.root.title("Pixel Move | Visualizador 2D")
         self.root.resizable(False, False)
 
@@ -280,9 +283,11 @@ class JanelaPixelMove:
             coordenadas = [num for p in percurso for num in self.ponto(*p)]
             c.create_line(*coordenadas, fill="#36b5ff", width=2, dash=(4, 4))
         px, py = self.ponto(self.atual_x, self.atual_y)
-        raio = max(7, min(15, self.escala * 0.23))
-        c.create_rectangle(px - raio, py - raio, px + raio, py + raio, fill="#ffcf60", outline="#fff0ac", width=2)
-        c.create_text(px + 15, py - 15, fill="white", anchor="w", text=f"({self.atual_x:.1f}, {self.atual_y:.1f})")
+        c.create_image(px, py, image=self.sprite, anchor="center")
+        c.create_text(
+            px + 43, py - 31, fill="white", anchor="w",
+            text=f"({self.atual_x:.1f}, {self.atual_y:.1f})"
+        )
 
     def iniciar(self):
         if self.rodando:
